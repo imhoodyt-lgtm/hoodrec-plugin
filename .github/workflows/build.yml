@@ -1,0 +1,20 @@
+name: build
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o RecordMode-NPC.zip
+          mv RecordMode.java HoodRec.java
+          sed -i 's/RecordMode/HoodRec/g; s/recordmode/hoodrec/g' *.java plugin.yml pom.xml
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: mvn -B package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HoodRec
+          path: target/*.jar
