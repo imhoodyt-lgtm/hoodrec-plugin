@@ -5,10 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          unzip -o RecordMode-NPC.zip
-          mv RecordMode.java HoodRec.java
-          sed -i 's/RecordMode/HoodRec/g; s/recordmode/hoodrec/g' *.java plugin.yml pom.xml
+      - run: unzip -o HoodRec2.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
